@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Money Study</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    min-height:100vh;
+    background:#f5f7f6;
+    color:#17221d;
+}
+
+.page{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:45% 55%;
+}
+
+.image-panel{
+    position:relative;
+    min-height:100vh;
+    background-image:
+        linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05)),
+        url("https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:flex-end;
+    padding:60px;
+}
+
+.image-content{color:white;max-width:520px}
+.small-title{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-bottom:15px;
+    opacity:.8
+}
+.image-content h1{
+    font-size:clamp(38px,4vw,64px);
+    line-height:1.05;
+    margin-bottom:20px
+}
+.image-content p{
+    font-size:16px;
+    line-height:1.7;
+    color:rgba(255,255,255,.82);
+    max-width:430px
+}
+
+.form-panel{
+    min-height:100vh;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px;
+}
+
+.form-container{width:100%;max-width:600px}
+.form-header{margin-bottom:35px}
+.form-header .label{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#54856d;
+    font-weight:700;
+    margin-bottom:12px
+}
+.form-header h2{font-size:36px;margin-bottom:12px}
+.form-header p{color:#78837d;line-height:1.6;font-size:14px}
+
+.progress-area{margin-bottom:35px}
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:12px;
+    color:#8b9690
+}
+.progress-track{
+    width:100%;
+    height:5px;
+    background:#e8eeea;
+    border-radius:20px;
+    overflow:hidden
+}
+.progress-bar{
+    width:25%;
+    height:100%;
+    background:#54856d;
+    border-radius:20px;
+    transition:.25s
+}
+
+.survey-step{display:none}
+.survey-step.active{
+    display:block;
+    animation:fadeIn .25s ease
+}
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.field{margin-bottom:25px}
+.field label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    margin-bottom:9px;
+    color:#28332d;
+    line-height:1.45
+}
+
+input{
+    width:100%;
+    height:52px;
+    border:1px solid #dce4df;
+    border-radius:8px;
+    padding:0 15px;
+    font-size:15px;
+    outline:none;
+    transition:.2s;
+    background:#fff
+}
+input:focus{
+    border-color:#54856d;
+    box-shadow:0 0 0 3px rgba(84,133,109,.10)
+}
+
+.choice-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px
+}
+
+.choice{
+    min-height:52px;
+    border:1px solid #dce4df;
+    border-radius:8px;
+    background:#fff;
+    color:#37423c;
+    font-size:14px;
+    cursor:pointer;
+    transition:.2s;
+    padding:10px
+}
+.choice:hover{border-color:#54856d;background:#f5faf7}
+.choice.selected{
+    background:#edf6f0;
+    border-color:#54856d;
+    color:#3e6e55;
+    font-weight:700
+}
+
+.money-input{position:relative}
+.money-input span{
+    position:absolute;
+    left:16px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#54856d;
+    font-weight:700
+}
+.money-input input{padding-left:40px}
+
+.rating-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px
+}
+.rating{
+    min-height:75px;
+    border:1px solid #dce4df;
+    border-radius:8px;
+    background:#fff;
+    cursor:pointer;
+    color:#37423c;
+    transition:.2s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px
+}
+.rating strong{font-size:20px}
+.rating span{font-size:9px;color:#8b9690}
+.rating:hover{border-color:#54856d}
+.rating.selected{
+    background:#edf6f0;
+    border-color:#54856d;
+    color:#3e6e55
+}
+.rating.selected span{color:#54856d}
+
+.navigation{
+    display:grid;
+    grid-template-columns:110px 1fr;
+    gap:10px
+}
+.back-btn,.continue-btn{
+    height:54px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s
+}
+.back-btn{
+    border:1px solid #dce4df;
+    background:#fff;
+    color:#5d6862
+}
+.back-btn:hover{background:#f5f7f6}
+.continue-btn{
+    width:100%;
+    border:none;
+    background:#54856d;
+    color:#fff
+}
+.continue-btn:hover{
+    background:#426b57;
+    transform:translateY(-1px)
+}
+
+.form-footer{
+    margin-top:25px;
+    text-align:center;
+    font-size:11px;
+    line-height:1.7;
+    color:#9aa39e
+}
+
+.success{
+    text-align:center;
+    padding:30px 0
+}
+.success-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#edf6f0;
+    color:#54856d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    margin:0 auto 20px
+}
+.success h2{margin-bottom:10px}
+.success p{color:#78837d;line-height:1.6}
+
+@media(max-width:900px){
+    .page{grid-template-columns:40% 60%}
+    .image-panel{padding:35px}
+    .form-panel{padding:35px}
+    .image-content h1{font-size:42px}
+    .form-header h2{font-size:30px}
+}
+
+@media(max-width:700px){
+    .page{display:block}
+    .image-panel{
+        min-height:300px;
+        height:38vh;
+        padding:30px 25px
+    }
+    .image-content h1{font-size:38px}
+    .image-content p{font-size:13px}
+    .image-content .small-title{font-size:10px;letter-spacing:2px}
+    .form-panel{
+        min-height:auto;
+        padding:40px 25px 50px;
+        align-items:flex-start
+    }
+    .form-header{margin-bottom:30px}
+    .form-header h2{font-size:28px}
+}
+
+@media(max-width:420px){
+    .image-panel{height:280px}
+    .image-content h1{font-size:32px}
+    .form-panel{padding:30px 18px 40px}
+    .choice-grid{grid-template-columns:1fr}
+    .navigation{grid-template-columns:90px 1fr}
+    .rating-grid{gap:5px}
+    .rating{min-height:68px}
+    .rating strong{font-size:18px}
+    .rating span{font-size:8px}
+}
+</style>
+</head>
+
+<body>
+
+<iframe
+    name="googleFormFrame"
+    id="googleFormFrame"
+    style="display:none;">
+</iframe>
+
+<div class="page">
+
+<section class="image-panel">
+    <div class="image-content">
+        <div class="small-title">Academic Research</div>
+        <h1>Where Does<br>Your Money Go?</h1>
+        <p>A short study exploring the spending, saving and money-management habits of college students.</p>
+    </div>
+</section>
+
+<section class="form-panel">
+<div class="form-container">
+
+<div class="form-header">
+    <div class="label">Student Money Study</div>
+    <h2 id="stepTitle">Tell us about yourself</h2>
+    <p id="stepDescription">A few basic details about you.</p>
+</div>
+
+<div class="progress-area">
+    <div class="progress-info">
+        <span id="stepNumber">Step 1 of 4</span>
+        <span id="stepPercent">25%</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<div class="survey-step active" id="step1">
+    <div class="field">
+        <label>1. What is your age?</label>
+        <input type="number" id="age" min="1" max="100" placeholder="Enter your age">
+    </div>
+
+    <div class="field">
+        <label>2. What is your gender?</label>
+        <div class="choice-grid">
+            <button type="button" class="choice" data-group="gender" data-value="Male">Male</button>
+            <button type="button" class="choice" data-group="gender" data-value="Female">Female</button>
+            <button type="button" class="choice" data-group="gender" data-value="Other">Other</button>
+            <button type="button" class="choice" data-group="gender" data-value="Prefer not to say">Prefer not to say</button>
+        </div>
+    </div>
+
+    <div class="field">
+        <label>3. What is your current year of study?</label>
+        <div class="choice-grid">
+            <button type="button" class="choice" data-group="year" data-value="First Year of Graduation">First Year</button>
+            <button type="button" class="choice" data-group="year" data-value="Second Year of Graduation">Second Year</button>
+            <button type="button" class="choice" data-group="year" data-value="Third Year of Graduation">Third Year</button>
+            <button type="button" class="choice" data-group="year" data-value="Other">Other</button>
+        </div>
+    </div>
+
+    <button type="button" class="continue-btn" onclick="nextStep()">Continue →</button>
+</div>
+
+<div class="survey-step" id="step2">
+    <div class="field">
+        <label>4. How much money do you have available for personal expenses each month?</label>
+        <div class="choice-grid">
+            <button type="button" class="choice" data-group="monthlyMoney" data-value="below ₹1000">Below ₹1,000</button>
+            <button type="button" class="choice" data-group="monthlyMoney" data-value="₹1000 - 2999">₹1,000 – ₹2,999</button>
+            <button type="button" class="choice" data-group="monthlyMoney" data-value="₹4000 - ₹8999">₹4,000 – ₹8,999</button>
+            <button type="button" class="choice" data-group="monthlyMoney" data-value="₹9000 - ₹10,999">₹9,000 – ₹10,999</button>
+            <button type="button" class="choice" data-group="monthlyMoney" data-value="₹11000 or more">₹11,000 or more</button>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button type="button" class="back-btn" onclick="previousStep()">← Back</button>
+        <button type="button" class="continue-btn" onclick="nextStep()">Continue →</button>
+    </div>
+</div>
+
+<div class="survey-step" id="step3">
+    <div class="field">
+        <label>5. How much do you spend on food and eating out per month?</label>
+        <div class="money-input"><span>₹</span><input type="number" id="food" min="0" placeholder="Example: 2500"></div>
+    </div>
+
+    <div class="field">
+        <label>6. How much do you spend on transportation per month?</label>
+        <div class="money-input"><span>₹</span><input type="number" id="transport" min="0" placeholder="Example: 1000"></div>
+    </div>
+
+    <div class="field">
+        <label>7. How much do you spend on shopping and personal items per month?</label>
+        <div class="money-input"><span>₹</span><input type="number" id="shopping" min="0" placeholder="Example: 1500"></div>
+    </div>
+
+    <div class="field">
+        <label>8. How much do you spend on entertainment per month?</label>
+        <div class="money-input"><span>₹</span><input type="number" id="entertainment" min="0" placeholder="Example: 500"></div>
+    </div>
+
+    <div class="navigation">
+        <button type="button" class="back-btn" onclick="previousStep()">← Back</button>
+        <button type="button" class="continue-btn" onclick="nextStep()">Continue →</button>
+    </div>
+</div>
+
+<div class="survey-step" id="step4">
+    <div class="field">
+        <label>9. Approximately how much do you save per month?</label>
+        <div class="money-input"><span>₹</span><input type="number" id="savings" min="0" placeholder="Example: 2000"></div>
+    </div>
+
+    <div class="field">
+        <label>10. How would you rate your ability to manage your monthly expenses?</label>
+        <div class="rating-grid">
+            <button type="button" class="rating" data-group="management" data-value="1"><strong>1</strong><span>Very Poor</span></button>
+            <button type="button" class="rating" data-group="management" data-value="2"><strong>2</strong><span>Poor</span></button>
+            <button type="button" class="rating" data-group="management" data-value="3"><strong>3</strong><span>Average</span></button>
+            <button type="button" class="rating" data-group="management" data-value="4"><strong>4</strong><span>Good</span></button>
+            <button type="button" class="rating" data-group="management" data-value="5"><strong>5</strong><span>Excellent</span></button>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button type="button" class="back-btn" onclick="previousStep()">← Back</button>
+        <button type="button" class="continue-btn" onclick="submitSurvey()">Submit Survey ✓</button>
+    </div>
+</div>
+
+<div class="success" id="successScreen" style="display:none;">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h2>Thank You!</h2>
+
+    <p>
+        Your response has been recorded successfully.
+        <br><br>
+        Thank you for participating in our study.
+    </p>
+
+</div>
+
+<div class="success" id="successScreen" style="display:none;">
+
+    <div class="success-icon">
+        ✓
+    </div>
+
+    <h2>
+        Thank You!
+    </h2>
+
+    <p>
+        Your response has been recorded successfully.
+        <br><br>
+        Thank you for participating in our study.
+    </p>
+
+</div>
+
+<div class="form-footer">
+    Academic Descriptive Statistics Project<br>
+    Takes approximately 2 minutes
+</div>
+</div>
+</section>
+</div>
+
+<script>
+let currentStep = 1;
+
+const answers = {
+    gender: null,
+    year: null,
+    monthlyMoney: null,
+    management: null
+};
+
+document.querySelectorAll(".choice").forEach(button => {
+    button.addEventListener("click", function () {
+        const group = this.dataset.group;
+
+        document.querySelectorAll(`.choice[data-group="${group}"]`)
+            .forEach(item => item.classList.remove("selected"));
+
+        this.classList.add("selected");
+        answers[group] = this.dataset.value;
+    });
+});
+
+document.querySelectorAll(".rating").forEach(button => {
+    button.addEventListener("click", function () {
+        document.querySelectorAll(".rating")
+            .forEach(item => item.classList.remove("selected"));
+
+        this.classList.add("selected");
+        answers.management = this.dataset.value;
+    });
+});
+
+function updateProgress() {
+    const percent = currentStep * 25;
+
+    document.getElementById("stepNumber").textContent =
+        `Step ${currentStep} of 4`;
+
+    document.getElementById("stepPercent").textContent =
+        `${percent}%`;
+
+    document.getElementById("progressBar").style.width =
+        `${percent}%`;
+
+    const titles = [
+        "Tell us about yourself",
+        "Your monthly money",
+        "Your spending habits",
+        "Saving & money management"
+    ];
+
+    const descriptions = [
+        "A few basic details about you.",
+        "Approximate values are completely fine.",
+        "Enter your approximate monthly spending.",
+        "Almost done — just two final questions."
+    ];
+
+    document.getElementById("stepTitle").textContent =
+        titles[currentStep - 1];
+
+    document.getElementById("stepDescription").textContent =
+        descriptions[currentStep - 1];
+}
+
+function showStep(step) {
+    document.querySelectorAll(".survey-step")
+        .forEach(section => section.classList.remove("active"));
+
+    document.getElementById(`step${step}`).classList.add("active");
+
+    currentStep = step;
+    updateProgress();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function nextStep() {
+    if (!validateStep()) return;
+
+    if (currentStep < 4) {
+        showStep(currentStep + 1);
+    }
+}
+
+function previousStep() {
+    if (currentStep > 1) {
+        showStep(currentStep - 1);
+    }
+}
+
+function validateStep() {
+    if (currentStep === 1) {
+        const age = document.getElementById("age").value;
+
+        if (!age) {
+            alert("Please enter your age.");
+            return false;
+        }
+
+        if (!answers.gender) {
+            alert("Please select your gender.");
+            return false;
+        }
+
+        if (!answers.year) {
+            alert("Please select your year of study.");
+            return false;
+        }
+    }
+
+    if (currentStep === 2 && !answers.monthlyMoney) {
+        alert("Please select your monthly available money.");
+        return false;
+    }
+
+    if (currentStep === 3) {
+        const fields = [
+            ["food", "food spending"],
+            ["transport", "transport spending"],
+            ["shopping", "shopping spending"],
+            ["entertainment", "entertainment spending"]
+        ];
+
+        for (const [id, name] of fields) {
+            if (document.getElementById(id).value === "") {
+                alert(`Please enter your ${name}.`);
+                return false;
+            }
+        }
+    }
+
+    if (currentStep === 4) {
+        if (document.getElementById("savings").value === "") {
+            alert("Please enter your monthly savings.");
+            return false;
+        }
+
+        if (!answers.management) {
+            alert("Please rate your money-management ability.");
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/*
+    GOOGLE FORM CONNECTION
+    Your current Google Form entry IDs:
+
+    Age                    entry.814260629
+    Gender                 entry.1222815506
+    Year                   entry.1244496780
+    Monthly Money          entry.249100601
+    Food Expense           entry.777810653
+    Transport Expense      entry.2035391544
+    Shopping Expense       entry.1801965074
+    Entertainment Expense  entry.2031364031
+    Monthly Savings        entry.1383616674
+    Financial Management   entry.1823747814
+
+    Submission will be connected after the UI is confirmed.
+*/
+
+function submitSurvey() {
+
+    if (!validateStep()) return;
+
+    const form = document.createElement("form");
+
+    form.method = "POST";
+
+    form.action =
+    "https://docs.google.com/forms/u/0/d/e/1FAIpQLSdAUtKx2jXmdVtOOrbeMtsRfd7UkPdoH3qBp-WWZQf7n8KC7Q/formResponse";
+
+    form.target = "googleFormFrame";
+
+    form.style.display = "none";
+
+
+    function addField(name, value) {
+
+        const input = document.createElement("input");
+
+        input.type = "hidden";
+
+        input.name = name;
+
+        input.value = value ?? "";
+
+        form.appendChild(input);
+
+    }
+
+
+    // 1. Age
+    addField(
+        "entry.814260629",
+        document.getElementById("age").value
+    );
+
+
+    // 2. Gender. Google Forms uses a special value for its built-in Other choice.
+    addChoiceField("entry.1222815506", answers.gender);
+
+
+    // 3. Year. Google Forms uses a special value for its built-in Other choice.
+    addChoiceField("entry.1244496780", answers.year);
+
+
+    // 4. Monthly Money
+    addField(
+        "entry.249100601",
+        answers.monthlyMoney
+    );
+
+
+    // 5. Food Expense
+    addField(
+        "entry.777810653",
+        document.getElementById("food").value
+    );
+
+
+    // 6. Transport Expense
+    addField(
+        "entry.2035391544",
+        document.getElementById("transport").value
+    );
+
+
+    // 7. Shopping Expense
+    addField(
+        "entry.1801965074",
+        document.getElementById("shopping").value
+    );
+
+
+    // 8. Entertainment Expense
+    addField(
+        "entry.2031364031",
+        document.getElementById("entertainment").value
+    );
+
+
+    // 9. Monthly Savings
+    addField(
+        "entry.1383616674",
+        document.getElementById("savings").value
+    );
+
+
+    // 10. Financial Management
+    addField(
+        "entry.1823747814",
+        answers.management
+    );
+
+
+    function addChoiceField(entryId, value) {
+        if (value === "Other") {
+            addField(entryId, "__other_option__");
+            addField(`${entryId}.other_option_response`, "Other");
+            return;
+        }
+
+        addField(entryId, value);
+    }
+
+    document.body.appendChild(form);
+
+    form.submit();
+
+
+    // Give Google Forms a moment to process
+    setTimeout(function () {
+
+        showSuccess();
+
+        form.remove();
+
+    }, 1200);
+}
+
+function showSuccess() {
+
+    document.querySelectorAll(".survey-step")
+        .forEach(step => {
+            step.style.display = "none";
+        });
+
+    document.getElementById("stepTitle").textContent =
+        "Response submitted";
+
+    document.getElementById("stepDescription").textContent =
+        "Thank you for helping with our study.";
+
+    document.getElementById("progressBar").style.width =
+        "100%";
+
+    document.getElementById("stepNumber").textContent =
+        "Completed";
+
+    document.getElementById("stepPercent").textContent =
+        "100%";
+
+    document.getElementById("successScreen").style.display =
+        "block";
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
+11
