@@ -334,8 +334,14 @@ input:focus{
 </div>
 
 <div class="survey-step active" id="step1">
+
     <div class="field">
-        <label>1. What is your age?</label>
+        <label>1. What is your name?</label>
+        <input type="text" id="name" maxlength="100" placeholder="Enter your name">
+    </div>
+
+    <div class="field">
+        <label>2. What is your age?</label>
         <input type="number" id="age" min="1" max="100" placeholder="Enter your age">
     </div>
 
@@ -564,13 +570,19 @@ function previousStep() {
 }
 
 function validateStep() {
-    if (currentStep === 1) {
-        const age = document.getElementById("age").value;
+if (currentStep === 1) {
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value;
 
-        if (!age) {
-            alert("Please enter your age.");
-            return false;
-        }
+    if (!name) {
+        alert("Please enter your name.");
+        return false;
+    }
+
+    if (!age) {
+        alert("Please enter your age.");
+        return false;
+    }
 
         if (!answers.gender) {
             alert("Please select your gender.");
@@ -623,6 +635,7 @@ function validateStep() {
     GOOGLE FORM CONNECTION
     Your current Google Form entry IDs:
 
+    Name                   entry.1817364234
     Age                    entry.814260629
     Gender                 entry.1222815506
     Year                   entry.1244496780
@@ -646,7 +659,7 @@ function submitSurvey() {
     form.method = "POST";
 
     form.action =
-    "https://docs.google.com/forms/u/0/d/e/1FAIpQLSdAUtKx2jXmdVtOOrbeMtsRfd7UkPdoH3qBp-WWZQf7n8KC7Q/formResponse";
+    "https://docs.google.com/forms/d/e/1FAIpQLSdAUtKx2jXmdVtOOrbeMtsRfd7UkPdoH3qBp-WWZQf7n8KC7Q/formResponse";
 
     form.target = "googleFormFrame";
 
@@ -667,65 +680,70 @@ function submitSurvey() {
 
     }
 
+    // 1. Name
+    addField(
+        "entry.1817364234",
+     document.getElementById("name").value.trim()
+    );
 
-    // 1. Age
+    // 2. Age
     addField(
         "entry.814260629",
         document.getElementById("age").value
     );
 
 
-    // 2. Gender. Google Forms uses a special value for its built-in Other choice.
+    // 3. Gender. Google Forms uses a special value for its built-in Other choice.
     addChoiceField("entry.1222815506", answers.gender);
 
 
-    // 3. Year. Google Forms uses a special value for its built-in Other choice.
+    // 4. Year. Google Forms uses a special value for its built-in Other choice.
     addChoiceField("entry.1244496780", answers.year);
 
 
-    // 4. Monthly Money
+    // 5. Monthly Money
     addField(
         "entry.249100601",
         answers.monthlyMoney
     );
 
 
-    // 5. Food Expense
+    // 6. Food Expense
     addField(
         "entry.777810653",
         document.getElementById("food").value
     );
 
 
-    // 6. Transport Expense
+    // 7. Transport Expense
     addField(
         "entry.2035391544",
         document.getElementById("transport").value
     );
 
 
-    // 7. Shopping Expense
+    // 8. Shopping Expense
     addField(
         "entry.1801965074",
         document.getElementById("shopping").value
     );
 
 
-    // 8. Entertainment Expense
+    // 9. Entertainment Expense
     addField(
         "entry.2031364031",
         document.getElementById("entertainment").value
     );
 
 
-    // 9. Monthly Savings
+    // 10. Monthly Savings
     addField(
         "entry.1383616674",
         document.getElementById("savings").value
     );
 
 
-    // 10. Financial Management
+    // 11. Financial Management
     addField(
         "entry.1823747814",
         answers.management
