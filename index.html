@@ -749,6 +749,17 @@ function submitSurvey() {
         answers.management
     );
 
+    // Google Forms requires these sentinel fields to validate its choice questions.
+    addField("entry.1222815506_sentinel", "");
+    addField("entry.1244496780_sentinel", "");
+    addField("entry.249100601_sentinel", "");
+    addField("entry.1823747814_sentinel", "");
+
+    // Standard Google Forms submission metadata.
+    addField("fvv", "1");
+    addField("pageHistory", "0");
+    addField("submissionTimestamp", "-1");
+
 
     function addChoiceField(entryId, value) {
         if (value === "Other") {
