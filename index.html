@@ -134,6 +134,11 @@ input:focus{
     border-color:#54856d;
     box-shadow:0 0 0 3px rgba(84,133,109,.10)
 }
+.input-error {
+    border: 2px solid #e53935 !important;
+    background-color: #fff5f5 !important;
+    outline: none;
+}
 
 .choice-grid{
     display:grid;
@@ -342,7 +347,7 @@ input:focus{
 
     <div class="field">
         <label>2. What is your age?</label>
-        <input type="number" id="age" min="1" max="100" placeholder="Enter your age">
+        <input type="number" id="age" min="14" max="35" placeholder="Enter your age">
     </div>
 
     <div class="field">
@@ -571,18 +576,34 @@ function previousStep() {
 
 function validateStep() {
 if (currentStep === 1) {
-    const name = document.getElementById("name").value.trim();
-    const age = document.getElementById("age").value;
+    const name = document.getElementById("name");
+    const age = document.getElementById("age");
 
-    if (!name) {
+    age.classList.remove("input-error");
+
+    if (!name.value.trim()) {
         alert("Please enter your name.");
+        name.focus();
         return false;
     }
 
-    if (!age) {
+    if (!age.value) {
         alert("Please enter your age.");
+        age.classList.add("input-error");
+        age.focus();
         return false;
     }
+
+    const ageValue = Number(age.value);
+
+    if (ageValue < 14 || ageValue > 35) {
+        age.classList.add("input-error");
+        alert("Please enter an age between 14 and 35.");
+        age.focus();
+        return false;
+    }
+
+    age.classList.remove("input-error");
 
         if (!answers.gender) {
             alert("Please select your gender.");
