@@ -339,6 +339,7 @@ input:focus{
 </div>
 
 <div class="survey-step active" id="step1">
+
     <div class="field">
         <label>1. What is your name?</label>
         <input type="text" id="name" maxlength="100" placeholder="Enter your name">
@@ -703,6 +704,11 @@ function submitSurvey() {
 
     }
 
+    // 1. Name
+    addField(
+        "entry.1817364234",
+     document.getElementById("name").value.trim()
+    );
 
     // 1. Name
     addField(
@@ -773,6 +779,17 @@ function submitSurvey() {
         "entry.1823747814",
         answers.management
     );
+
+    // Google Forms requires these sentinel fields to validate its choice questions.
+    addField("entry.1222815506_sentinel", "");
+    addField("entry.1244496780_sentinel", "");
+    addField("entry.249100601_sentinel", "");
+    addField("entry.1823747814_sentinel", "");
+
+    // Standard Google Forms submission metadata.
+    addField("fvv", "1");
+    addField("pageHistory", "0");
+    addField("submissionTimestamp", "-1");
 
 
     // Google Forms requires these sentinel fields for choice questions.
