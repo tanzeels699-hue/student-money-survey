@@ -134,6 +134,11 @@ input:focus{
     border-color:#54856d;
     box-shadow:0 0 0 3px rgba(84,133,109,.10)
 }
+.input-error{
+    border:2px solid #e53935 !important;
+    background-color:#fff5f5 !important;
+    outline:none
+}
 
 .choice-grid{
     display:grid;
@@ -335,12 +340,17 @@ input:focus{
 
 <div class="survey-step active" id="step1">
     <div class="field">
-        <label>1. What is your age?</label>
-        <input type="number" id="age" min="1" max="100" placeholder="Enter your age">
+        <label>1. What is your name?</label>
+        <input type="text" id="name" maxlength="100" placeholder="Enter your name">
     </div>
 
     <div class="field">
-        <label>2. What is your gender?</label>
+        <label>2. What is your age?</label>
+        <input type="number" id="age" min="14" max="35" placeholder="Enter your age">
+    </div>
+
+    <div class="field">
+        <label>3. What is your gender?</label>
         <div class="choice-grid">
             <button type="button" class="choice" data-group="gender" data-value="Male">Male</button>
             <button type="button" class="choice" data-group="gender" data-value="Female">Female</button>
@@ -350,11 +360,13 @@ input:focus{
     </div>
 
     <div class="field">
-        <label>3. What is your current year of study?</label>
+        <label>4. What is your current year of study?</label>
         <div class="choice-grid">
-            <button type="button" class="choice" data-group="year" data-value="First Year of Graduation">First Year</button>
-            <button type="button" class="choice" data-group="year" data-value="Second Year of Graduation">Second Year</button>
-            <button type="button" class="choice" data-group="year" data-value="Third Year of Graduation">Third Year</button>
+            <button type="button" class="choice" data-group="year" data-value="11th">11th</button>
+            <button type="button" class="choice" data-group="year" data-value="12th">12th</button>
+            <button type="button" class="choice" data-group="year" data-value="First Year of Graduation">First Year of Graduation</button>
+            <button type="button" class="choice" data-group="year" data-value="Second Year of Graduation">Second Year of Graduation</button>
+            <button type="button" class="choice" data-group="year" data-value="Third Year of Graduation">Third Year of Graduation</button>
             <button type="button" class="choice" data-group="year" data-value="Other">Other</button>
         </div>
     </div>
@@ -364,7 +376,7 @@ input:focus{
 
 <div class="survey-step" id="step2">
     <div class="field">
-        <label>4. How much money do you have available for personal expenses each month?</label>
+        <label>5. How much money do you have available for personal expenses each month?</label>
         <div class="choice-grid">
             <button type="button" class="choice" data-group="monthlyMoney" data-value="below ₹1000">Below ₹1,000</button>
             <button type="button" class="choice" data-group="monthlyMoney" data-value="₹1000 - 2999">₹1,000 – ₹2,999</button>
@@ -382,22 +394,22 @@ input:focus{
 
 <div class="survey-step" id="step3">
     <div class="field">
-        <label>5. How much do you spend on food and eating out per month?</label>
+        <label>6. How much do you spend on food and eating out per month?</label>
         <div class="money-input"><span>₹</span><input type="number" id="food" min="0" placeholder="Example: 2500"></div>
     </div>
 
     <div class="field">
-        <label>6. How much do you spend on transportation per month?</label>
+        <label>7. How much do you spend on transportation per month?</label>
         <div class="money-input"><span>₹</span><input type="number" id="transport" min="0" placeholder="Example: 1000"></div>
     </div>
 
     <div class="field">
-        <label>7. How much do you spend on shopping and personal items per month?</label>
+        <label>8. How much do you spend on shopping and personal items per month?</label>
         <div class="money-input"><span>₹</span><input type="number" id="shopping" min="0" placeholder="Example: 1500"></div>
     </div>
 
     <div class="field">
-        <label>8. How much do you spend on entertainment per month?</label>
+        <label>9. How much do you spend on entertainment per month?</label>
         <div class="money-input"><span>₹</span><input type="number" id="entertainment" min="0" placeholder="Example: 500"></div>
     </div>
 
@@ -409,12 +421,12 @@ input:focus{
 
 <div class="survey-step" id="step4">
     <div class="field">
-        <label>9. Approximately how much do you save per month?</label>
+        <label>10. Approximately how much do you save per month?</label>
         <div class="money-input"><span>₹</span><input type="number" id="savings" min="0" placeholder="Example: 2000"></div>
     </div>
 
     <div class="field">
-        <label>10. How would you rate your ability to manage your monthly expenses?</label>
+        <label>11. How would you rate your ability to manage your monthly expenses?</label>
         <div class="rating-grid">
             <button type="button" class="rating" data-group="management" data-value="1"><strong>1</strong><span>Very Poor</span></button>
             <button type="button" class="rating" data-group="management" data-value="2"><strong>2</strong><span>Poor</span></button>
@@ -481,6 +493,15 @@ const answers = {
     monthlyMoney: null,
     management: null
 };
+
+const googleFormYearOptions = [
+    "11th",
+    "12th",
+    "First Year of Graduation",
+    "Second Year of Graduation",
+    "Third Year of Graduation",
+    "Other"
+];
 
 document.querySelectorAll(".choice").forEach(button => {
     button.addEventListener("click", function () {
@@ -565,10 +586,24 @@ function previousStep() {
 
 function validateStep() {
     if (currentStep === 1) {
+        const name = document.getElementById("name");
         const age = document.getElementById("age").value;
+
+        if (!name.value.trim()) {
+            alert("Please enter your name.");
+            name.focus();
+            return false;
+        }
 
         if (!age) {
             alert("Please enter your age.");
+            return false;
+        }
+
+        const ageValue = Number(age);
+
+        if (ageValue < 14 || ageValue > 35) {
+            alert("Please enter an age between 14 and 35.");
             return false;
         }
 
@@ -577,7 +612,7 @@ function validateStep() {
             return false;
         }
 
-        if (!answers.year) {
+        if (!googleFormYearOptions.includes(answers.year)) {
             alert("Please select your year of study.");
             return false;
         }
@@ -623,6 +658,7 @@ function validateStep() {
     GOOGLE FORM CONNECTION
     Your current Google Form entry IDs:
 
+    Name                   entry.1817364234
     Age                    entry.814260629
     Gender                 entry.1222815506
     Year                   entry.1244496780
@@ -646,7 +682,7 @@ function submitSurvey() {
     form.method = "POST";
 
     form.action =
-    "https://docs.google.com/forms/u/0/d/e/1FAIpQLSdAUtKx2jXmdVtOOrbeMtsRfd7UkPdoH3qBp-WWZQf7n8KC7Q/formResponse";
+    "https://docs.google.com/forms/d/e/1FAIpQLSdAUtKx2jXmdVtOOrbeMtsRfd7UkPdoH3qBp-WWZQf7n8KC7Q/formResponse";
 
     form.target = "googleFormFrame";
 
@@ -668,68 +704,88 @@ function submitSurvey() {
     }
 
 
-    // 1. Age
+    // 1. Name
+    addField(
+        "entry.1817364234",
+        document.getElementById("name").value.trim()
+    );
+
+
+    // 2. Age
     addField(
         "entry.814260629",
         document.getElementById("age").value
     );
 
 
-    // 2. Gender. Google Forms uses a special value for its built-in Other choice.
+    // 3. Gender. Google Forms uses a special value for its built-in Other choice.
     addChoiceField("entry.1222815506", answers.gender);
 
 
-    // 3. Year. Google Forms uses a special value for its built-in Other choice.
+    // 4. Year. Google Forms uses a special value for its built-in Other choice.
     addChoiceField("entry.1244496780", answers.year);
 
 
-    // 4. Monthly Money
+    // 5. Monthly Money
     addField(
         "entry.249100601",
         answers.monthlyMoney
     );
 
 
-    // 5. Food Expense
+    // 6. Food Expense
     addField(
         "entry.777810653",
         document.getElementById("food").value
     );
 
 
-    // 6. Transport Expense
+    // 7. Transport Expense
     addField(
         "entry.2035391544",
         document.getElementById("transport").value
     );
 
 
-    // 7. Shopping Expense
+    // 8. Shopping Expense
     addField(
         "entry.1801965074",
         document.getElementById("shopping").value
     );
 
 
-    // 8. Entertainment Expense
+    // 9. Entertainment Expense
     addField(
         "entry.2031364031",
         document.getElementById("entertainment").value
     );
 
 
-    // 9. Monthly Savings
+    // 10. Monthly Savings
     addField(
         "entry.1383616674",
         document.getElementById("savings").value
     );
 
 
-    // 10. Financial Management
+    // 11. Financial Management
     addField(
         "entry.1823747814",
         answers.management
     );
+
+
+    // Google Forms requires these sentinel fields for choice questions.
+    addField("entry.1222815506_sentinel", "");
+    addField("entry.1244496780_sentinel", "");
+    addField("entry.249100601_sentinel", "");
+    addField("entry.1823747814_sentinel", "");
+
+
+    // Standard Google Forms submission metadata.
+    addField("fvv", "1");
+    addField("pageHistory", "0");
+    addField("submissionTimestamp", "-1");
 
 
     function addChoiceField(entryId, value) {
